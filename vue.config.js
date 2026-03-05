@@ -1,7 +1,6 @@
-const NodePolyfillPlugin = require("node-polyfill-webpack-plugin")
-
 module.exports = {
   publicPath: '/',
+  productionSourceMap: false,
   pluginOptions: {
     quasar: {
       importStrategy: 'kebab',
@@ -10,8 +9,5 @@ module.exports = {
   },
   transpileDependencies: [
     'quasar'
-  ],
-  configureWebpack: {
-    plugins: [new NodePolyfillPlugin()]
-  }
+  ]
 }
