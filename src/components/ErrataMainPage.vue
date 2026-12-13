@@ -2,20 +2,21 @@
   <div>
     <q-table :columns="columns" :visible-columns="visibleColumns" :rows="filteredRows" row-key="key"
              separator="cell" :loading="loading" :no-data-label="noDataLabel"
-             virtual-scroll :virtual-scroll-item-size="48" :rows-per-page-options="[0]" hide-pagination
+             virtual-scroll :virtual-scroll-item-size="isMobile ? 84 : 48" :rows-per-page-options="[0]" hide-pagination
+             :hide-header="isMobile"
              flat bordered square @row-click="openErrata" style="border: #082336; color: #082336;" class="my-sticky-dynamic">
 
       <template v-slot:top-left>
-          <div class="row" style="align-items: center;">
-            <q-input borderless dense v-model="search" debounce="300" placeholder="Search" dark style="width: 10rem; padding-left: 20px;">
+          <div class="errata-filters">
+            <q-input borderless dense v-model="search" debounce="300" placeholder="Search" dark class="errata-search">
               <template v-slot:prepend>
                 <q-icon :name="matSearch" />
               </template>
             </q-input>
             <q-select standout v-model="errataSource" :options="errataSourceOptions" label-color="green"
-                      label="Version" style="width: 11.5rem; margin-left: 12px;"/>
+                      label="Version" class="errata-select errata-select--version"/>
             <q-select standout v-model="severity" :options="severityOptions" label-color="yellow"
-                      label="Severity" style="width: 9.5rem; margin-left: 12px;"/>
+                      label="Severity" class="errata-select errata-select--severity"/>
           </div>
       </template>
 
@@ -36,6 +37,22 @@
            </q-th>
          </q-tr>
       </template>
+      <!-- Small screens: a table with five columns does not fit, so every
+           errata is shown as a block instead -->
+      <template v-if="isMobile" v-slot:body="props">
+        <q-tr :props="props" @click="openErrata($event, props.row)">
+          <q-td :colspan="props.cols.length" class="errata-card">
+            <div class="errata-card__top">
+              <a :href="props.row.href" class="errata-link errata-card__id">{{ props.row.advisory }}</a>
+              <span class="errata-card__meta">{{ props.row.publish_date }}</span>
+            </div>
+            <div class="errata-card__summary">{{ props.row.summary }}</div>
+            <div class="errata-card__meta">
+              {{ props.row.severity }}<template v-if="errataSource === ALL"> · AlmaLinux {{ props.row.almalinux_version }}</template>
+            </div>
+          </q-td>
+        </q-tr>
+      </template>
       <template v-slot:body-cell-advisory="props">
         <q-td :props="props">
           <a :href="props.row.href" class="errata-link">{{ props.value }}</a>
@@ -47,10 +64,15 @@
 
 <script setup>
 import { computed, ref, shallowRef, watch } from 'vue'
+import { useQuasar } from 'quasar'
 import { matSearch } from '@quasar/extras/material-icons'
 import { loadVersion } from '../errata-data'
 
 const ALL = 'All'
+
+const $q = useQuasar()
+// Keep in sync with the media queries of the styles below
+const isMobile = computed(() => $q.screen.width < 700)
 const ERRATA_SOURCES = {
 // Label: Folder
   [ALL]: null,
@@ -186,6 +208,8 @@ function openErrata (evt, row) {
   .my-sticky-dynamic {
     /* height or max-height is important */
     max-height: calc(100vh - 52px); /* - logo bar height */
+    /* the visible height on phones, where the browser bars come and go */
+    max-height: calc(100dvh - 52px);
     /* this will be the loading indicator */ }
     .my-sticky-dynamic .q-table th {
       font-family: var(--al-font-heading);
@@ -244,5 +268,93 @@ function openErrata (evt, row) {
     .my-sticky-dynamic .errata-status {
       padding-right: 20px;
       font-size: 13.6px;
+    }
+    .errata-filters {
+      display: flex;
+      align-items: center;
+    }
+    .errata-search {
+      width: 10rem;
+      padding-left: 20px;
+    }
+    .errata-select {
+      margin-left: 12px;
+    }
+    .errata-select--version {
+      width: 11.5rem;
+    }
+    .errata-select--severity {
+      width: 9.5rem;
+    }
+
+    /* Small screens (keep in sync with isMobile) */
+    @media (max-width: 699px) {
+      .my-sticky-dynamic .q-table__top {
+        padding: 6px 12px 10px;
+      }
+      .my-sticky-dynamic .q-table__top .q-table__control {
+        width: 100%;
+      }
+      .my-sticky-dynamic .q-table__top .q-table__separator {
+        display: none;
+      }
+      .errata-filters {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .errata-search {
+        width: 100%;
+        padding-left: 4px;
+      }
+      .errata-select {
+        /* both on the line below the search */
+        flex: 1 1 40%;
+        width: auto;
+        min-width: 0;
+        margin: 4px 0 0;
+      }
+      /* "AlmaLinux 10" needs more room than the severities */
+      .errata-select--version {
+        flex-basis: 52%;
+      }
+      .errata-select .q-field__native span {
+        white-space: nowrap;
+      }
+      .errata-select--severity {
+        flex-basis: 34%;
+        margin-left: 8px;
+      }
+      .my-sticky-dynamic .errata-status {
+        width: 100%;
+        padding: 8px 4px 0;
+        text-align: right;
+      }
+      .my-sticky-dynamic .q-table {
+        min-width: 0;
+      }
+      .my-sticky-dynamic .q-table tbody td.errata-card {
+        height: auto;
+        padding: 10px 16px;
+        text-align: left;
+        white-space: normal;
+      }
+      .errata-card__top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .errata-card__id {
+        font-weight: 600;
+      }
+      .errata-card__summary {
+        margin: 2px 0;
+        overflow-wrap: anywhere;
+      }
+      .errata-card__meta {
+        font-size: 12.5px;
+        opacity: 0.7;
+        white-space: nowrap;
+      }
     }
 </style>

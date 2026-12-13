@@ -1,6 +1,6 @@
 <template>
   <div>
-    <q-layout view="hHh lpr fff" style="max-height: calc(100vh - 52px); min-height: calc(100vh - 52px);">
+    <q-layout view="hHh lpr fff" class="errata-layout">
       <q-header style="height: 52px; background-color: #082336;">
         <q-toolbar>
            <q-toolbar-title style="display: flex; align-items: center; justify-content: flex-start; padding-right: 40px">
@@ -11,7 +11,7 @@
           <q-btn stretch flat label="Home" href="https://almalinux.org/" no-caps class="header-link"></q-btn>
           <q-btn stretch flat label="Wiki" href="https://wiki.almalinux.org/" no-caps class="header-link"></q-btn>
           <q-btn stretch flat label="Chat" href="https://chat.almalinux.org/" no-caps class="header-link"></q-btn>
-          <q-btn stretch flat label="GitHub" href="https://github.com/AlmaLinux" no-caps class="header-link" style="margin-right: 20px"></q-btn>
+          <q-btn stretch flat label="GitHub" href="https://github.com/AlmaLinux" no-caps class="header-link header-link--last"></q-btn>
         </q-toolbar>
       </q-header>
       <q-page-container style="padding-top: initial;">
@@ -67,6 +67,20 @@ export default {
   align-items: center;
   line-height: normal; 
 }
+.errata-layout {
+  max-height: calc(100vh - 52px);
+  min-height: calc(100vh - 52px);
+}
+/* the visible height on phones, where the browser bars come and go */
+@supports (height: 100dvh) {
+  .errata-layout {
+    max-height: calc(100dvh - 52px);
+    min-height: calc(100dvh - 52px);
+  }
+}
+.q-btn.header-link--last {
+  margin-right: 20px;
+}
 .q-btn.header-link {
   /* like the links of the almalinux.org navigation bar */
   font-family: var(--al-font-heading);
@@ -98,12 +112,18 @@ export default {
 }
 @media (max-width: 420px) {
     .header-logo {
-        width: 80px; 
         margin-right: 5px; 
     }
+    .q-toolbar-title {
+        padding-right: 0 !important;
+        margin-right: 0;
+    }
     .q-btn.header-link {
-        font-size: 0.6rem;
-        padding: 0.3rem;
+        font-size: 13px;
+        padding: 0.3rem 0.45rem;
+    }
+    .q-btn.header-link--last {
+        margin-right: 0;
     }
     .header-text {
         display: none !important; 
