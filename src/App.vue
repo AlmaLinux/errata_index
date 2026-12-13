@@ -8,10 +8,10 @@
             <span class="header-text" style="margin-left: 10px; color: white; display: flex; align-items: center;">AlmaLinux Errata</span>
           </q-toolbar-title>
           <q-space></q-space>
-          <q-btn stretch flat label="Home" href="https://almalinux.org/" style="font-weight: bold;"></q-btn>
-          <q-btn stretch flat label="Wiki" href="https://wiki.almalinux.org/" style="font-weight: bold;"></q-btn>
-          <q-btn stretch flat label="Chat" href="https://chat.almalinux.org/" style="font-weight: bold;"></q-btn>
-          <q-btn stretch flat label="GitHub" href="https://github.com/AlmaLinux" style="font-weight: bold; margin-right: 20px"></q-btn>
+          <q-btn stretch flat label="Home" href="https://almalinux.org/" no-caps class="header-link"></q-btn>
+          <q-btn stretch flat label="Wiki" href="https://wiki.almalinux.org/" no-caps class="header-link"></q-btn>
+          <q-btn stretch flat label="Chat" href="https://chat.almalinux.org/" no-caps class="header-link"></q-btn>
+          <q-btn stretch flat label="GitHub" href="https://github.com/AlmaLinux" no-caps class="header-link" style="margin-right: 20px"></q-btn>
         </q-toolbar>
       </q-header>
       <q-page-container style="padding-top: initial;">
@@ -34,8 +34,13 @@ export default {
 </script>
 
 <style lang="css">
+:root {
+  /* Montserrat is used everywhere (it is also the Quasar font, see
+     quasar.variables.sass), with the same fallbacks as almalinux.org. */
+  --al-font-heading: montserrat, -apple-system, system-ui, "segoe ui", roboto, oxygen-sans, ubuntu, cantarell, "helvetica neue", arial, sans-serif, "apple color emoji", "segoe ui emoji", "segoe ui symbol";
+}
 #app {
-  font-family: "Montserrat", sans-serif;
+  /* thinner text on macOS, same as the errata pages */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
@@ -43,19 +48,30 @@ export default {
   margin-top: 52px;
 }
 .header-logo {
-  height: 2.2rem;
-  width: auto; 
+  /* A whole number of pixels, which also lands on whole pixels when centered
+     in the toolbar: the logo is then drawn exactly the same here and on the
+     errata pages (public/assets/images-style.css). */
+  height: 36px;
+  width: 36px;
   margin-right: 0.8rem;
 }
 .header-text {
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji !important;
+  /* like the brand of the almalinux.org navigation bar */
+  font-family: var(--al-font-heading);
   margin-left: 10px;
   color: white;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: normal;
   display: flex;
   align-items: center;
   line-height: normal; 
+}
+.q-btn.header-link {
+  /* like the links of the almalinux.org navigation bar */
+  font-family: var(--al-font-heading);
+  font-size: 15px;
+  font-weight: 500;
 }
 
 @media (max-width: 900px) {
@@ -72,7 +88,7 @@ export default {
      .header-text {
         display: none !important; 
     }
-    .q-btn {
+    .q-btn.header-link {
         font-size: 0.8rem; 
         padding: 0.3rem 0.5rem; 
     }
@@ -85,7 +101,7 @@ export default {
         width: 80px; 
         margin-right: 5px; 
     }
-    .q-btn {
+    .q-btn.header-link {
         font-size: 0.6rem;
         padding: 0.3rem;
     }

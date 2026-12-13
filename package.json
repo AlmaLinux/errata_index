@@ -9,15 +9,8 @@
   },
   "dependencies": {
     "@quasar/extras": "^1.16.13",
-    "axios": "^1.7.8",
-    "core-js": "^3.39.0",
-    "html-loader": "^5.1.0",
-    "node-ipc": "^12.0.0",
     "quasar": "^2.17.4",
-    "vue": "^3.5.13",
-    "vue-axios": "^3.5.2",
-    "vue-router": "^4.5.0",
-    "vue-template-compiler": "^2.7.16"
+    "vue": "^3.5.13"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.25.9",
@@ -27,7 +20,6 @@
     "@vue/compiler-sfc": "^3.5.13",
     "eslint": "^7.32.0",
     "eslint-plugin-vue": "^9.31.0",
-    "node-polyfill-webpack-plugin": "^4.0.0",
     "sass": "1.81.0",
     "sass-loader": "^16.0.3",
     "vue-cli-plugin-quasar": "^5.1.2"
@@ -47,8 +39,10 @@
     "rules": {}
   },
   "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
+    "chrome >= 87",
+    "edge >= 88",
+    "firefox >= 78",
+    "safari >= 14",
+    "ios_saf >= 14"
   ]
 }

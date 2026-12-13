@@ -1,136 +1,276 @@
+/*
+ * Styles of the errata (advisory) pages.
+ *
+ * The pages themselves are generated elsewhere, this stylesheet makes them
+ * look like the errata index (src/): same header, colors, fonts and table.
+ *
+ * Montserrat is used everywhere: light for the text, heavier for the
+ * headings and table headers (as on almalinux.org).
+ */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 
+:root {
+    --al-font-heading: montserrat, -apple-system, system-ui, "segoe ui", roboto, oxygen-sans, ubuntu, cantarell, "helvetica neue", arial, sans-serif, "apple color emoji", "segoe ui emoji", "segoe ui symbol";
+}
 body {
-    background-color: #F0F0F0;
-    background-color: #FFF;
-    font-size: 16px;
-    font-family: 'Montserrat', sans-serif;
-    line-height: 1.7;
-    font-weight: 300;
+    background: #fff;
     color: #000;
-    background: #dcd7d740;
-    background-size: cover;
+    /* Montserrat Light for the text, as these pages always had */
+    font-family: var(--al-font-heading);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    /* thinner text on macOS, same as the index */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 a {
     color: #000;
     text-decoration: underline;
 }
-a:hover {
+a:hover, a:focus {
     color: #017698;
 }
+.row {
+    max-width: none;
+}
+
+/* Header: logo and site name on the left, like on the index */
 .header {
-    height:50px;
-    background-color:white;
-    box-shadow: 10px 0 5px -2px #888;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 52px;
     background: #082336;
+    /* the pages set a border inline */
+    border-bottom: 0 !important;
 }
+.header > .row {
+    height: 100%;
+    margin: 0;
+}
+.header .columns {
+    /* the pages set the display inline */
+    display: flex !important;
+    align-items: center;
+    float: none;
+    /* like the toolbar of the index */
+    height: 50px;
+    padding: 0 12px;
+}
+.header-container {
+    margin: 0;
+}
+.header-container li:first-child {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+/* The image of the pages is the logo mark followed by "AlmaLinux". The index
+   shows the mark followed by the site name in text. To get exactly the same
+   here, the image of the page is squeezed out of its box by the padding and
+   the image used by the index is shown as background instead... */
 .header-logo {
-    margin-top: 0.65rem;
-    margin-left: -1rem;
-    vertical-align: top;
-    width: 160px;
-    transition: transform 0.3s ease;
+    display: block;
+    box-sizing: border-box;
+    /* same size as on the index */
+    width: 36px;
+    max-width: none;
+    height: 36px;
+    padding-left: 36px;
+    margin-right: 0.8rem;
+    background: url('hero-img.png') center / contain no-repeat;
 }
-.header-logo:hover {
-    transform: scale(1.05);
+/* ...and the site name is added as text */
+.header-container li:first-child::after {
+    content: 'AlmaLinux Errata';
+    margin-left: 10px;
+    color: #fff;
+    font-family: var(--al-font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: normal;
 }
-.tabs-content {
-    border: 0;
+/* The logo is a link to the index: make it cover the site name as well */
+.header-container li:first-child a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
 }
-.button-group > a {
-    background-color: teal;
-    margin-bottom: 0rem;
-    color: grey;
-    border: 0px; !important;
+
+/* The errata: a title bar that continues the header, like the bar on top
+   of the table of the index, followed by rows separated by thin lines */
+/* (.row.card: Foundation gives nested rows negative side margins, which
+   would make the page wider than the window) */
+.row.card {
+    margin: 0;
+    background: #fff;
 }
-.button.hollow:focus, .button.hollow:hover{
-    background-color: #F2F2F2;
-}
-.button-group > a.active{
-    background-color: #F2F2F2;
-}
-.button.hollow {
-    border: 0px;
-    padding: 1rem 1rem;
-    height: 49px;
-    background-color: transparent;
-}
-.button .hollow:hover {
-    border: 0;
-    cursor: pointer;
-    background-color:gray;
-}
-.button.hollow.secondary{
-    border: 0;
-}
-.card{
-    background-color: white;
-    margin: 1rem 0 2rem 0;
-    box-shadow: 1px 0 5px -1px #888; 
-    border-radius: 0.5rem; 
-    overflow: hidden;
-}
-.card-header{
-    padding-top: 0.5rem;
-    background-color: #0b2335;
-    background: rgb(11,35,53);
-    color: white;
-    display: inline-block;
-}
-.card-body{
-    padding: 1.6rem;
-}
-.card-body .row{
-    padding-bottom: 0.5rem;
-}
-.card-body .row .medium-3 {
-    padding-left: 2rem;
-}
-.tabs-content{
-    background-color: transparent;
-}
-.tabs{
-    /*padding: 1rem 1.5rem;*/
-    border: 0px;
-}
-.tabs-title > a{
-    height: 49px;
-    padding: 1.15rem 1.5rem;
-    font-size: .9rem;
-    color: #3b3b3b;
-}
-.tabs-title > a:hover{
-    color: black;
-    background-color: #f6f6f6;
-}
-.tabs-title > a[aria-selected="true"] {
-    color: #3b3b3b;
-}
-.tabs-title > a > img{
-    margin-top: -2px;
-    /*width: 1.1rem;*/
-    height: 1.1rem;
-}
-.card-header > img {
-    margin-top: -0.5rem;
-    height: 1.4rem;
-}
-.card-header > img.cl-logo {
-    margin-top: -0.4rem;
-    height: 1.5rem;
+.card-header {
+    float: none;
+    width: auto;
+    padding: 12px 32px;
+    background: #082336;
+    color: #fff;
 }
 .card-header > h5 {
-    display: inline-block;
-    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    /* same font as the labels of the fields below */
+    font-family: var(--al-font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    /* Titles start with "[", which has more empty space on its left than
+       letters do: pull it back so that it lines up with the labels. */
+    text-indent: -1.25px;
 }
-.header-container li{
-    display: inline;
+/* (.card > .columns.card-body: Foundation floats the last column of a row to
+   the right, which would push the content to the right on wide windows) */
+.card > .columns.card-body {
+    float: none;
+    width: auto;
+    padding: 0;
+}
+.card-body .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+/* No line between the "Updated packages listed below:" label and its table */
+.card-body .row:has(+ .row table.sort-table) {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+.card-body .row::before,
+.card-body .row::after {
+    display: none;
+}
+.card-body .row .columns {
+    float: none;
+    width: auto;
+    min-width: 0;
+    padding: 0 12px;
+}
+.card-body .row .medium-3 {
+    flex: 0 0 220px;
+}
+.card-body .row .medium-9 {
+    flex: 1 1 0;
+}
+.card-body .row .medium-12 {
+    flex: 1 1 100%;
+}
+/* the labels of the fields */
+.card-body strong {
+    font-weight: 600;
+}
+.card-body .description {
+    max-width: 120ch;
+}
+.card-body ul {
+    margin: 0;
+}
+
+/* Some pages wrap their rows into a tab panel */
+.tabs-content {
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+.tabs-content > .tabs-panel {
+    display: block;
+    padding: 0;
+    border: 0;
+}
+
+/* Packages table: same look as the table of the index */
+.card-body table.sort-table {
+    width: 100%;
+    margin: 4px 0 8px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-collapse: collapse;
+    font: inherit;
+    color: inherit;
+}
+.card-body table.sort-table thead,
+.card-body table.sort-table tbody {
+    border: 0;
+}
+.card-body table.sort-table thead td {
+    height: 40px;
+    padding: 6px 32px 6px 16px;
+    border: 0;
+    background-color: #082336;
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16'%3E%3Cpath fill='%23fff' fill-opacity='.45' d='M5 1l4 5H1zM5 15l4-5H1z'/%3E%3C/svg%3E");
+    color: #fff;
+    font-family: var(--al-font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    vertical-align: middle;
+}
+.card-body table.sort-table thead td.tablesorter-headerAsc {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16'%3E%3Cpath fill='%23fff' d='M5 4l4 6H1z'/%3E%3C/svg%3E");
+}
+.card-body table.sort-table thead td.tablesorter-headerDesc {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16'%3E%3Cpath fill='%23fff' d='M5 12l4-6H1z'/%3E%3C/svg%3E");
+}
+.card-body table.sort-table tbody tr > td {
+    padding: 5px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    font-size: 13.6px;
+    /* the light weight is too thin at this size */
+    font-weight: 400;
+    line-height: 1.5;
+    background-color: #fff;
+    color: #000;
+    vertical-align: middle;
+}
+.card-body table.sort-table tbody tr:hover > td {
+    background-color: #f7f7f8;
+    color: #000;
 }
 .checksum {
-    color: #666666;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9em;
+    letter-spacing: 0;
+    color: #000;
+    opacity: 0.7;
+    word-break: break-all;
 }
-.row {
-    max-width: 70%;
-    margin-right: auto;
-    margin-left: auto;
+
+/* Packages list of the pages without a table */
+.package_list li {
+    padding: 4px 0;
+}
+
+@media (max-width: 900px) {
+    /* the index hides the site name on small screens */
+    .header-container li:first-child::after {
+        display: none;
+    }
+    .card-header {
+        padding: 12px 20px;
+    }
+    .card-body .row {
+        padding: 12px 8px;
+    }
+    .card-body .row .medium-3 {
+        flex-basis: 100%;
+        padding-bottom: 4px;
+    }
+    .card-body .row .medium-9 {
+        flex-basis: 100%;
+    }
+    /* wide tables scroll inside the page instead of stretching it */
+    .card-body .row .medium-12 {
+        overflow-x: auto;
+    }
 }

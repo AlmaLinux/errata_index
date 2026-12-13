@@ -1,6 +1,12 @@
 .DS_Store
 node_modules
 /dist
+dist.tar.gz
+/public/8
+/public/9
+/public/10
+/public/11
+/public/12
 
 
 # local env files
